@@ -6,8 +6,8 @@
     syntaxHighlighting.enable = true;
 
     history = {
-      size = 1000;
-      save = 1000;
+      size = 50000;
+      save = 50000;
       ignoreDups = true;
       ignoreSpace = true;
     };
@@ -15,8 +15,8 @@
     shellAliases = {
       # Rebuild System
       nrs = "sudo nixos-rebuild switch --flake ${configDir}";
-      nfu = "cd ${configDir} && nix flake update";
-      nfc = "cd ${configDir} && nix flake check";
+      nfu = "nix flake update --flake ${configDir}";
+      nfc = "nix flake check ${configDir}";
 
       # Git
       gs = "git status";
@@ -30,10 +30,17 @@
       lh = "ls -lh";
 
       ff = "fastfetch";
-      please = "sudo !!";
+      # Trailing space: expand aliases after sudo
+      sudo = "sudo ";
     };
 
     initContent = ''
+      # Rerun the previous command with sudo (aliases can't use !!)
+      function please() {
+        local cmd=$(fc -ln -1)
+        eval "sudo $cmd"
+      }
+
       function rice() {
           kitty --detach lavat -c 0000FF -k FF00FF -G -g
           kitty --detach cmatrix -C magenta -b
