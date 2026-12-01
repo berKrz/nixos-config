@@ -66,6 +66,8 @@
               # Makes inputs available in every HM module
               extraSpecialArgs = { inherit inputs username configDir; };
               backupFileExtension = "backup";
+              # Replace an existing .backup instead of failing activation
+              overwriteBackup = true;
               users.${username} = import ./user;
             };
           }
