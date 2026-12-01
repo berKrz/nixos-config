@@ -1,5 +1,7 @@
 { ... }: {
   programs.mangohud = {
+    enable = true;
+
     settings = {
       toggle_hud = "Shift_R+F12";
       toggle_hud_position = "Shift_R+F11";

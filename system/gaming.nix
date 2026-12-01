@@ -10,6 +10,7 @@
       extraPkgs = ps: [
         ps.gamemode
         ps.gamescope
+        ps.mangohud
       ];
     })
   ];
