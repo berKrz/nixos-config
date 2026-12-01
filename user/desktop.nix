@@ -34,10 +34,10 @@
   programs.noctalia = {
     enable = true;
     systemd.enable = true;
-    settings = builtins.fromTOML (builtins.readFile ./noctalia/config.toml);
   };
 
-  xdg.configFile."noctalia/settings.toml".source =
+  # Single live-editable config; Noctalia hot-reloads edits to the link target
+  xdg.configFile."noctalia/config.toml".source =
     config.lib.file.mkOutOfStoreSymlink "${configDir}/user/noctalia/config.toml";
 
   services.hyprpolkitagent.enable = true;
