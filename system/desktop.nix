@@ -21,12 +21,12 @@
     };
   };
 
-  # Wayland env vars
+  # Wayland env vars with X11 fallback through Wayland
+  # SDL left unset so different versions use its default
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
-    QT_QPA_PLATFORM = "wayland";
-    SDL_VIDEODRIVER = "wayland";
-    GDK_BACKEND = "wayland";
+    QT_QPA_PLATFORM = "wayland;xcb";
+    GDK_BACKEND = "wayland,x11";
   };
 
   programs.hyprland.enable = true;
