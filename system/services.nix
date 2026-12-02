@@ -49,4 +49,7 @@
       "(hyprland|noctalia|pipewire|wireplumber)"
     ];
   };
+
+  # Monthly checksum verification on btfrs filesystem
+  services.btrfs.autoScrub.enable = true;
 }
