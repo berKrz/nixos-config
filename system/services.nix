@@ -52,4 +52,7 @@
 
   # Monthly checksum verification on btfrs filesystem
   services.btrfs.autoScrub.enable = true;
+
+  # Firmware updates from LVFS
+  services.fwupd.enable = true; # manual: fwupdmgr get-updates / update
 }
