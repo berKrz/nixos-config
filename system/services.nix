@@ -24,7 +24,10 @@
     docker-compose
   ];
 
-  virtualisation.docker.enable = true;
+  virtualisation.docker = {
+    enable = true;
+    enableOnBoot = false;
+  };
 
   virtualisation.podman = {
     enable = true;
