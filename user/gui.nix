@@ -4,6 +4,7 @@
     vlc
     stremio-linux-shell
     aseprite
+    spotify
   ];
 
   programs.obs-studio = {
