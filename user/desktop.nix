@@ -44,11 +44,6 @@
     size = 20;
   };
 
-  home.sessionVariables = {
-    HYPRCURSOR_THEME = "Adwaita";
-    HYPRCURSOR_SIZE = "20";
-  };
-
   home.packages = with pkgs; [
     hyprpicker
     mpvpaper
