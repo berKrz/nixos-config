@@ -30,11 +30,11 @@ hl.config({
 	},
 })
 
--- Modules
-require("visuals")
-require("input")
-require("rules")
-require("binds")
+-- Modules (this folder is linked as ~/.config/hypr/config)
+require("config.visuals")
+require("config.input")
+require("config.rules")
+require("config.binds")
 
--- For Noctalia Color templates
+-- For Noctalia Color templates (written by Noctalia to ~/.config/hypr/noctalia.lua)
 require("noctalia").apply_theme()

@@ -5,7 +5,6 @@
   ...
 }:
 {
-
   wayland.windowManager.hyprland = {
     enable = true;
     configType = "lua";
@@ -13,20 +12,15 @@
     portalPackage = null;
     systemd.enable = true;
 
-    extraConfig = builtins.readFile ./hyprland/hyprland.lua;
+    # Everything else lives in user/hyprland/ (live-editable, see below)
+    extraConfig = ''
+      require("config.main")
+    '';
   };
 
-  # individual symlinks
-  xdg.configFile."hypr/binds.lua".source =
-    config.lib.file.mkOutOfStoreSymlink "${configDir}/user/hyprland/binds.lua";
-  xdg.configFile."hypr/input.lua".source =
-    config.lib.file.mkOutOfStoreSymlink "${configDir}/user/hyprland/input.lua";
-  xdg.configFile."hypr/rules.lua".source =
-    config.lib.file.mkOutOfStoreSymlink "${configDir}/user/hyprland/rules.lua";
-  xdg.configFile."hypr/visuals.lua".source =
-    config.lib.file.mkOutOfStoreSymlink "${configDir}/user/hyprland/visuals.lua";
-  xdg.configFile."hypr/noctalia.lua".source =
-    config.lib.file.mkOutOfStoreSymlink "${configDir}/user/hyprland/noctalia.lua";
+  # ~/.config/hypr/config -> user/hyprland/ (one link; all Lua files live, new files need no rebuild)
+  xdg.configFile."hypr/config".source =
+    config.lib.file.mkOutOfStoreSymlink "${configDir}/user/hyprland";
 
   xdg.configFile."noctalia/palettes/My Custom Palette.json".source =
     config.lib.file.mkOutOfStoreSymlink "${configDir}/user/noctalia/palette.json";
