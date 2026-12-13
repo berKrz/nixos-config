@@ -1,28 +1,26 @@
 { ... }: {
+  # Nix daemon
   nix.settings = {
     experimental-features = [
       "nix-command"
       "flakes"
     ];
     auto-optimise-store = true;
-    trusted-users = [
-      "root"
-      "@wheel"
-    ];
 
-    # Cache substitutes
-    substituters = [
-      "https://cache.nixos.org/"
-      "https://noctalia.cachix.org"
-    ];
-    trusted-public-keys = [
-      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+    # trusted-users left at the default (root only): trusted users are effectively root
+
+    # Caches are added here, system-wide, instead of through a flake's nixConfig
+    # Binary caches, in addition to the default cache.nixos.org
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
   };
 
+  # Nixpkgs
   nixpkgs.config.allowUnfree = true;
 
+  # Garbage collection
   nix.gc = {
     automatic = true;
     dates = "weekly";

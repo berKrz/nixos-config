@@ -1,17 +1,10 @@
 {
   description = "NixOS Configuration";
 
-  # Noctalia v5 binary cache
-  nixConfig = {
-    extra-substituters = [ "https://noctalia.cachix.org" ];
-    extra-trusted-public-keys = [
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-    ];
-  };
-
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    # Core
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -22,20 +15,22 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # No inputs.nixpkgs.follows so binary cache doesn't break
-    noctalia.url = "github:noctalia-dev/noctalia";
+    # Desktop
+    # No `follows` so it matches Noctalia's binary cache (configured in system/nix.nix);
+    # the `cachix` branch is always the latest commit that cache has already built
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs"; # no binary cache exists, always built locally
     };
 
+    # Apps
     # Prebuilt release binary patched against nixpkgs libs; no cache to break
     helium = {
       url = "github:schembriaiden/helium-browser-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
 
   outputs =
