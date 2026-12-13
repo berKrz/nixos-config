@@ -1,13 +1,17 @@
 { ... }: {
-  # NVIDIA driver (open kernel modules)
+  # NVIDIA RTX 4050 (Ada) + AMD iGPU: PRIME offload, open kernel modules
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
     open = true;
     modesetting.enable = true; # due to Wayland
 
-    prime.offload = {
-      enable = true;
-      enableOffloadCmd = true;
+    prime = {
+      offload = {
+        enable = true;
+        enableOffloadCmd = true;
+      };
+      amdgpuBusId = "PCI:74:0:0";
+      nvidiaBusId = "PCI:1:0:0";
     };
 
     powerManagement = {
@@ -16,16 +20,6 @@
     };
   };
 
+  # GPU access inside containers (Maya/Arnold via distrobox)
   hardware.nvidia-container-toolkit.enable = true;
-
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true; # due to Steam/Proton + 32bit games
-  };
-
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = false;
-  };
-  services.blueman.enable = true;
 }

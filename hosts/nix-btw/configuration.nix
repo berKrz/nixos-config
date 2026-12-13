@@ -2,10 +2,11 @@
 {
   networking.hostName = hostname;
 
-  hardware.nvidia.prime = {
-    amdgpuBusId = "PCI:74:0:0";
-    nvidiaBusId = "PCI:1:0:0";
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = false;
   };
+  services.blueman.enable = true;
 
   system.stateVersion = "26.05";
 }

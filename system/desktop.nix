@@ -29,6 +29,8 @@
     GDK_BACKEND = "wayland,x11";
   };
 
+  hardware.graphics.enable = true;
+
   programs.hyprland.enable = true;
 
   services.displayManager.noctalia-greeter.enable = true;

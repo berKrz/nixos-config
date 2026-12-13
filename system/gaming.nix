@@ -15,6 +15,9 @@
     })
   ];
 
+  # 32-bit GL/Vulkan drivers for 32-bit games (Steam/Proton and Heroic/Wine)
+  hardware.graphics.enable32Bit = true;
+
   # Performance / compositing
   programs.gamemode.enable = true;
   programs.gamescope.enable = true;
