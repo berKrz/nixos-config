@@ -52,7 +52,14 @@
 
       nixosSystem = nixpkgs.lib.nixosSystem {
         # Makes inputs available in every module
-        specialArgs = { inherit inputs username configDir; };
+        specialArgs = {
+          inherit
+            inputs
+            hostname
+            username
+            configDir
+            ;
+        };
         modules = [
           disko.nixosModules.disko
           home-manager.nixosModules.home-manager

@@ -1,11 +1,6 @@
+{ hostname, ... }:
 {
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-{
-  networking.hostName = "nix-btw";
+  networking.hostName = hostname;
 
   hardware.nvidia.prime = {
     amdgpuBusId = "PCI:74:0:0";
