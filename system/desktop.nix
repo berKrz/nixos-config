@@ -31,6 +31,12 @@
 
   hardware.graphics.enable = true;
 
+  fonts.packages = with pkgs; [
+    noto-fonts
+    noto-fonts-color-emoji
+    nerd-fonts.symbols-only
+  ];
+
   programs.hyprland.enable = true;
 
   services.displayManager.noctalia-greeter.enable = true;

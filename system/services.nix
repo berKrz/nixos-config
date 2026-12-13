@@ -41,6 +41,9 @@
     ];
   };
 
+  # Memory pressure: compressed swap in RAM + kill runaway processes before a freeze
+  zramSwap.enable = true;
+
   services.earlyoom = {
     enable = true;
     freeMemThreshold = 5; # kill when <5% RAM free
