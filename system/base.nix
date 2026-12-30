@@ -14,6 +14,10 @@
 
   # Networking
   networking.networkmanager.enable = true;
+  networking.networkmanager.insertNameservers = [
+    "1.1.1.1"
+    "8.8.8.8"
+  ];
 
   # User & shell
   programs.zsh.enable = true;
